@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Cache Busting Headers for Returning Users -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <title>বুয়েটে মাদুর পেতে ইফতার — Memories Archive</title>
+  <meta name="description" content="An archive of past BUET Iftar events, preserving memories, lists of volunteers, special contributors, and photo galleries." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Serif+Bengali:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=8" />
+</head>
+
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-icon">🌙</div>
+      <div class="header-text">
+        <h1 class="header-title">বুয়েটে মাদুর পেতে ইফতার — Event Memories</h1>
+        <p class="header-subtitle">Preserving the legacy of BUET Iftar programs</p>
+      </div>
+      <div class="year-selector-wrap">
+        <select id="yearSelector" class="year-selector" aria-label="Select Event Year">
+          <option value="2026" selected>2026 Program</option>
+          <!-- Additional years will be appended here -->
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker-bar">
+    <div class="ticker-content" id="tickerContent">Loading event memories...</div>
+  </div>
+
+  <main class="main">
+
+    <!-- Special Highlight Banner -->
+    <section class="thanks-highlight" id="thanksHighlight">
+      <div class="thanks-content">
+        <span class="thanks-subtitle">✨ A Special Message of Gratitude ✨</span>
+        <h2 class="thanks-title">Huge Thanks to <span class="highlight-text" id="organizerHighlight">অমিত্রাক্ষর’২১</span></h2>
+        <p class="thanks-desc">For beautifully arranging and managing this year's event, making it a resounding success for all attendees.</p>
+      </div>
+    </section>
+
+    <!-- Event Gist Cards (Participants & Budget without progress bars) -->
+    <section class="gist-cards-section">
+      <div class="stat-card" id="cardTotal">
+        <div class="stat-icon">🎉</div>
+        <div class="stat-body">
+          <div class="stat-label">Total Attendees</div>
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-sub">Registrations + Guests</div>
+        </div>
+        <div class="stat-glow glow-green"></div>
+      </div>
+
+      <div class="stat-card card-gold" id="cardAmount">
+        <div class="stat-icon">💰</div>
+        <div class="stat-body">
+          <div class="stat-label">Total Budget</div>
+          <div class="stat-value" id="statAmount">—</div>
+          <div class="stat-sub">Successfully Collected & Utilized</div>
+        </div>
+        <div class="stat-glow glow-gold"></div>
+      </div>
+    </section>
+
+    <!-- Tables and Grids Section -->
+    <section class="content-grid-section">
+      
+      <!-- Volunteers Section -->
+      <div class="table-card volunteers-card">
+        <div class="table-header">
+          <h2 class="table-title">🌟 Event Volunteers</h2>
+          <span class="chart-tag">Organizers</span>
+        </div>
+        <div class="volunteers-wrap">
+          <div class="volunteer-grid" id="volunteerGrid">
+            <!-- Volunteers populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Contributors Table (All Contributors formatting) -->
+      <div class="table-card">
+        <div class="table-header">
+          <h2 class="table-title">💝 Special Contributors</h2>
+          <span class="chart-tag">Honorable Mentions</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="donationTable">
+            <thead>
+              <tr>
+                <th>Contributor Name</th>
+              </tr>
+            </thead>
+            <tbody id="donationTableBody">
+              <tr>
+                <td class="loading-cell">Loading contributors…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery-section table-card">
+      <div class="table-header gallery-header">
+        <div>
+          <h2 class="table-title">📸 Event Memory Gallery</h2>
+          <span class="chart-tag">Live Google Drive Feed</span>
+        </div>
+        <div id="galleryLoader" class="gallery-loader" style="display: none;">
+          <span class="spinner"></span> Syncing new photos...
+        </div>
+      </div>
+      <div class="gallery-wrap">
+        <div class="masonry-grid" id="galleryGrid">
+          <!-- Photos populated dynamically via API -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal for Photo Gallery -->
+  <div id="lightbox" class="lightbox" style="display: none;">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <div class="lightbox-content" style="width: 90vw; height: 80vh;">
+      <iframe id="lightboxIframe" src="" frameborder="0" style="width: 100%; height: 100%; border-radius: var(--radius-sm); background: #111;"></iframe>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Preserving memories from past Events &nbsp;•&nbsp; Statically Generated Dashboard</p>
+    <p>
+      <a href="https://www.facebook.com/profile.php?id=61588231693472" target="_blank" rel="noopener noreferrer"
+        class="footer-link">💬 Contact on Facebook</a>
+    </p>
+    <p>বুয়েটে মাদুর পেতে ইফতার &nbsp;•&nbsp; Made with ❤️ by Jahir Jahan Miru</p>
+  </footer>
+
+  <script src="app.js?v=8"></script>
+</body>
+
+</html>
